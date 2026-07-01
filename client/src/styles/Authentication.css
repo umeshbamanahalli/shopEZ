@@ -1,0 +1,397 @@
+/* src/styles/Authentication.css */
+
+:root {
+  --customer-blue: #2563eb;
+  --customer-hover: #1d4ed8;
+  --admin-purple: #7c3aed;
+  --admin-hover: #6d28d9;
+  
+  --slate-900: #0f172a;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-400: #94a3b8;
+  --border-color: #e2e8f0;
+  --bg-input: #f8fafc;
+  --radius: 14px;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Master Split Viewport Shell Layout */
+.auth-viewport-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+/* Left Branding Side Style Specs */
+.banner-side {
+  flex: 1.2;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 80px;
+  transition: background-image 0.5s ease-in-out;
+}
+
+.banner-side.customer-theme {
+  background-image: url("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=1200&auto=format&fit=crop");
+}
+
+.banner-side.admin-theme {
+  background-image: url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop");
+}
+
+.banner-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  transition: var(--transition);
+}
+
+.customer-theme .banner-overlay {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(37, 99, 235, 0.45) 100%);
+}
+
+.admin-theme .banner-overlay {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(124, 58, 237, 0.45) 100%);
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  max-width: 500px;
+}
+
+.banner-logo {
+  width: 48px;
+  height: 48px;
+  background-color: #ffffff;
+  color: var(--slate-900);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 20px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.banner-title {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+}
+
+.banner-subtitle {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin-bottom: 32px;
+}
+
+.tag-row {
+  display: flex;
+  gap: 12px;
+}
+
+.tag {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Right Side Authentication Form Container */
+.form-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background-color: #f8fafc;
+  overflow-y: auto;
+}
+
+.auth-card-wrapper {
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+}
+
+.auth-card-header {
+  margin-bottom: 28px;
+}
+
+.auth-card-header h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--slate-900);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+}
+
+.auth-card-header p {
+  font-size: 15px;
+  color: var(--slate-400);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.auth-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.custom-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--slate-600);
+  letter-spacing: 0.2px;
+}
+
+/* Premium Visual Selection Grid for Roles */
+.role-selection-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+
+.role-option-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background-color: #ffffff;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.role-option-card:hover {
+  border-color: var(--slate-400);
+  transform: translateY(-1px);
+}
+
+.role-icon-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--slate-100);
+  color: var(--slate-600);
+  font-size: 18px;
+  transition: var(--transition);
+}
+
+.role-info h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--slate-900);
+  margin: 0;
+}
+
+.role-info p {
+  font-size: 11px;
+  color: var(--slate-400);
+  margin: 2px 0 0 0;
+  font-weight: 500;
+}
+
+/* Role Active States */
+.role-option-card.active-customer {
+  border-color: var(--customer-blue);
+  background-color: rgba(37, 99, 235, 0.02);
+}
+.role-option-card.active-customer .role-icon-badge {
+  background-color: var(--customer-blue);
+  color: #ffffff;
+}
+
+.role-option-card.active-admin {
+  border-color: var(--admin-purple);
+  background-color: rgba(124, 58, 237, 0.02);
+}
+.role-option-card.active-admin .role-icon-badge {
+  background-color: var(--admin-purple);
+  color: #ffffff;
+}
+
+/* Fields Styles with active class triggers */
+.input-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  background-color: #ffffff;
+  transition: var(--transition);
+}
+
+.input-icon-wrapper:focus-within {
+  border-color: var(--customer-blue);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+/* If parent form tracking determines role is admin, focus ring updates */
+.auth-form-body:has(.active-admin) .input-icon-wrapper:focus-within {
+  border-color: var(--admin-purple);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+}
+
+.field-decorator-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 18px;
+  color: var(--slate-400);
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+.input-icon-wrapper:focus-within .field-decorator-icon,
+.input-icon-wrapper.field-active .field-decorator-icon {
+  color: var(--customer-blue);
+}
+
+.auth-form-body:has(.active-admin) .input-icon-wrapper:focus-within .field-decorator-icon,
+.auth-form-body:has(.active-admin) .input-icon-wrapper.field-active .field-decorator-icon {
+  color: var(--admin-purple);
+}
+
+.custom-form-input {
+  width: 100%;
+  padding: 14px 16px 14px 48px;
+  border-radius: var(--radius);
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  color: var(--slate-900);
+  outline: none;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+/* Submit Control Styling */
+.auth-action-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 15px;
+  border-radius: var(--radius);
+  border: none;
+  background-color: var(--customer-blue);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  transition: var(--transition);
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.auth-action-submit-btn:hover { background-color: var(--customer-hover); }
+
+.auth-action-submit-btn.admin-btn {
+  background-color: var(--admin-purple);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+}
+.auth-action-submit-btn.admin-btn:hover { background-color: var(--admin-hover); }
+
+.auth-action-submit-btn:disabled,
+.auth-action-submit-btn.btn-processing {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: scale(0.99);
+}
+
+.btn-arrow-icon {
+  font-size: 18px;
+  transition: transform 0.2s ease;
+}
+
+.auth-action-submit-btn:hover .btn-arrow-icon {
+  transform: translateX(3px);
+}
+
+/* Pure CSS Double Bounce Loader element */
+.auth-spinner-element {
+  width: 20px;
+  height: 20px;
+  position: relative;
+}
+
+.double-bounce1, .double-bounce2 {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #ffffff;
+  opacity: 0.6;
+  position: absolute;
+  top: 0; left: 0;
+  animation: sk-bounce 2.0s infinite ease-in-out;
+}
+
+.double-bounce2 { animation-delay: -1.0s; }
+
+@keyframes sk-bounce {
+  0%, 100% { transform: scale(0.0); }
+  50% { transform: scale(1.0); }
+}
+
+/* Redirect Prompting Switcher Links */
+.auth-switch-prompt-text {
+  text-align: center;
+  font-size: 14px;
+  color: var(--slate-400);
+  margin: 12px 0 0 0;
+  font-weight: 500;
+}
+
+.auth-toggle-action-link {
+  color: var(--customer-blue);
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 3px;
+}
+
+.auth-form-body:has(.active-admin) .auth-toggle-action-link {
+  color: var(--admin-purple);
+}
+
+.auth-toggle-action-link:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Structural Breakpoint Styles */
+@media (max-width: 968px) {
+  .banner-side {
+    display: none;
+  }
+  .form-side {
+    flex: 1;
+    background-color: #ffffff;
+  }
+}

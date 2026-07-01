@@ -1,0 +1,162 @@
+/* Base Layout Constraints */
+.Footer {
+  background-color: #0f172a; /* Premium Dark Slate */
+  color: #94a3b8;
+  font-family: 'Inter', system-ui, sans-serif;
+  padding: 60px 0 0 0;
+  margin-top: 80px;
+  border-top: 1px solid #1e293b;
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 4% 40px 4%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Desktop Presentation Layout Separation Splits */
+@media (min-width: 992px) {
+  .footer-container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* Brand Identifier Styling Rules */
+.footer-brand-section {
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-logo {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: -0.04em;
+  cursor: pointer;
+}
+
+.footer-tagline {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 0;
+}
+
+.social-icons-row {
+  display: flex;
+  gap: 14px;
+  font-size: 1.2rem;
+  margin-top: 8px;
+}
+
+.social-icon {
+  cursor: pointer;
+  filter: grayscale(1);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+}
+
+.social-icon:hover {
+  filter: grayscale(0);
+  transform: translateY(-2px);
+}
+
+/* Links Columns Navigation Sheets Layout rules */
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 24px;
+  flex-grow: 1;
+}
+
+@media (min-width: 640px) {
+  .footer-links-grid {
+    grid-template-columns: repeat(4, 1fr);
+    margin-left: 40px;
+  }
+}
+
+.footer-links-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-links-column h5 {
+  color: #f8fafc;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer-links-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links-column li {
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+  width: fit-content;
+}
+
+.footer-links-column li:hover {
+  color: #3b82f6; /* Electric Blue Highlights */
+  transform: translateX(4px);
+}
+
+/* Footer Operational Baseline Ribbon Layer */
+.footer-bottom {
+  border-top: 1px solid #1e293b;
+  padding: 24px 4%;
+  background-color: #0b0f19;
+}
+
+.footer-bottom-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+@media (min-width: 640px) {
+  .footer-bottom-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-legal-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-legal-links span {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footer-legal-links span:hover {
+  color: #64748b;
+}

@@ -1,0 +1,303 @@
+/* AdminProfile.css */
+
+.ap-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Hero Card ──────────────────────────────────────────────── */
+.ap-hero {
+  background: #fff;
+  border: 1px solid var(--ad-border);
+  border-radius: var(--ad-radius);
+  overflow: hidden;
+  box-shadow: var(--ad-shadow);
+}
+.ap-hero__band {
+  height: 90px;
+  background: linear-gradient(135deg, var(--ad-indigo) 0%, #7c3aed 100%);
+}
+.ap-hero__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 0 28px 24px;
+  flex-wrap: wrap;
+}
+
+/* Avatar */
+.ap-avatar-wrap {
+  position: relative;
+  margin-top: -42px;
+  flex-shrink: 0;
+}
+.ap-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.14);
+}
+.ap-avatar__pulse {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 3px solid #fff;
+}
+.ap-avatar__cam {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ad-indigo);
+  border: 2px solid #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.ap-avatar-wrap:hover .ap-avatar__cam { opacity: 1; }
+
+/* Hero Info */
+.ap-hero__info {
+  flex: 1;
+  min-width: 180px;
+  padding-top: 14px;
+}
+.ap-hero__name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ad-text);
+  letter-spacing: -0.4px;
+  margin-bottom: 4px;
+}
+.ap-hero__role {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ad-indigo);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+}
+.ap-hero__bio {
+  font-size: 13px;
+  color: var(--ad-muted);
+  line-height: 1.55;
+}
+
+/* Hero Actions */
+.ap-hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  flex-shrink: 0;
+}
+.ap-edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 9px;
+  border: 1px solid var(--ad-border);
+  background: #fff;
+  color: var(--ad-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.ap-edit-btn:hover {
+  background: #eff6ff;
+  border-color: var(--ad-indigo);
+  color: var(--ad-indigo);
+}
+.ap-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 9px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.ap-logout-btn:hover { background: #fee2e2; }
+
+/* ── Stats Row ──────────────────────────────────────────────── */
+.ap-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+@media (max-width: 900px) {
+  .ap-stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+.ap-stat {
+  background: #fff;
+  border: 1px solid var(--ad-border);
+  border-radius: var(--ad-radius);
+  padding: 18px 20px;
+  text-align: center;
+  box-shadow: var(--ad-shadow);
+}
+.ap-stat__value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ad-indigo);
+  letter-spacing: -0.4px;
+}
+.ap-stat__label {
+  font-size: 11.5px;
+  color: var(--ad-muted);
+  font-weight: 600;
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Two-column grid ────────────────────────────────────────── */
+.ap-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .ap-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Info rows (read mode) ──────────────────────────────────── */
+.ap-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.ap-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.ap-info-row:nth-last-child(-n+2) { border-bottom: none; }
+.ap-info-row__icon {
+  width: 32px;
+  height: 32px;
+  background: #f8fafc;
+  border: 1px solid var(--ad-border);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--ad-muted);
+  flex-shrink: 0;
+}
+.ap-info-row__label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ad-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.ap-info-row__value {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ad-text);
+  margin-top: 2px;
+}
+
+/* Form buttons row */
+.ap-form-btns {
+  flex-direction: row !important;
+  gap: 10px;
+}
+.ap-cancel-btn {
+  padding: 9px 20px;
+  border-radius: 9px;
+  border: 1px solid var(--ad-border);
+  background: #fff;
+  color: var(--ad-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.ap-cancel-btn:hover { background: #f8fafc; }
+
+/* ── Permissions Panel ──────────────────────────────────────── */
+.ap-perms {
+  padding: 8px 16px;
+}
+.ap-perm-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 4px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.ap-perm-row:last-child { border-bottom: none; }
+.ap-perm-label {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ad-text);
+}
+.ap-perm-label--off { color: var(--ad-muted); }
+.ap-perm-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.ap-perm-badge--on  { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.ap-perm-badge--off { background: #f1f5f9; color: #94a3b8; border: 1px solid #e2e8f0; }
+
+/* ── Full-width logout inside permissions card ──────────────── */
+.ap-logout-section {
+  padding: 14px 16px;
+  border-top: 1px solid var(--ad-border);
+  margin-top: 4px;
+}
+.ap-logout-full-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+}
+.ap-logout-full-btn:hover {
+  background: #fee2e2;
+  transform: translateY(-1px);
+}
+

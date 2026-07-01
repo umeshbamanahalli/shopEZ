@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+
+:root, [data-theme="light"] {
+  --bg-primary: #fdf7ff;
+  --text-main: #12040e;
+  --card-bg: #ffffff;
+  --accent: #c0186c;
+  --accent-deep: #8b0057;
+  --gold: #c9930a;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #130b17;
+  --text-main: #f2eaff;
+  --card-bg: #1c0d24;
+}
+
+.App {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+}
+
+.app-loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.3px;
+}
+
+.app-loading-screen::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  margin-right: 12px;
+  border: 2.5px solid rgba(192, 24, 108, 0.2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: app-spin 0.7s linear infinite;
+}
+
+@keyframes app-spin {
+  to { transform: rotate(360deg); }
+}

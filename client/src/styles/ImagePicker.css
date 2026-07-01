@@ -1,0 +1,171 @@
+/* ==========================================
+   MEDIA INPUT PICKER SURFACE ARCHITECTURES
+   ========================================== */
+.media-picker-form-group {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.media-picker-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--nav-text);
+  letter-spacing: -0.01em;
+}
+
+/* HIDDEN INPUT UTILITY HOOKS */
+.media-hidden-file-input {
+  display: none !important;
+}
+
+/* ==========================================
+   INTERACTIVE DROPZONE DRAG SURFACE LAYOUTS
+   ========================================== */
+.media-dropzone-surface {
+  border: 2px dashed var(--nav-border);
+  background-color: var(--search-bg);
+  border-radius: 16px;
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.media-dropzone-surface:hover {
+  border-color: #2563eb;
+  background-color: var(--card-background);
+}
+
+/* Drag State Modifier Hook Toggle */
+.media-dropzone-surface.drag-state-active {
+  border-color: #10b981;
+  background-color: rgba(16, 185, 129, 0.04);
+  transform: scale(0.99);
+}
+
+/* Core Content alignment frames inside zones */
+.dropzone-prompt-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+
+.upload-cloud-icon-frame {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--card-background);
+  border: 1px solid var(--nav-border);
+  color: #2563eb;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s;
+}
+
+.media-dropzone-surface:hover .upload-cloud-icon-frame {
+  transform: translateY(-2px);
+  color: #1d4ed8;
+}
+
+.dropzone-prompt-content h5 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--nav-text);
+  margin: 0;
+}
+
+.dropzone-prompt-content p {
+  font-size: 0.8rem;
+  color: var(--search-placeholder);
+  margin: 0;
+  max-width: 280px;
+  line-height: 1.4;
+}
+
+/* ==========================================
+   IMAGE PREVIEW HOUSING LAYER COMPONENT
+   ========================================== */
+.media-preview-container-box {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--nav-border);
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.media-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Mask visibility overlays triggered on hover elements */
+.media-preview-overlay-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(15, 23, 42, 0.1) 0%, rgba(15, 23, 42, 0.75) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.media-preview-container-box:hover .media-preview-overlay-mask {
+  opacity: 1;
+}
+
+/* Metadata tag badges inside modules */
+.media-meta-badge {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  color: #0f172a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Clear operational targets strings action links */
+.media-eject-btn {
+  align-self: flex-end;
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+  transition: background-color 0.15s;
+}
+
+.media-eject-btn:hover {
+  background-color: #dc2626;
+}

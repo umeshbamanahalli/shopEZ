@@ -1,0 +1,23 @@
+.categoryProducts-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.category-header {
+  padding: 60px 5%;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.category-header h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-transform: capitalize;
+}
+
+.category-products-content {
+  flex: 1;
+  padding: 20px 5%;
+}

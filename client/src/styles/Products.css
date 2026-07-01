@@ -1,0 +1,311 @@
+/* ── Products Layout Context Base ── */
+.products-layout-wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  gap: 32px;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--surface, #fdf7ff);
+  min-height: 100vh;
+}
+
+/* ── Left Sticky Filters Sidebar Shelf ── */
+.products-filter-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, rgba(92, 45, 102, 0.13));
+  border-radius: 16px;
+  padding: 24px;
+  height: fit-content;
+  position: sticky;
+  top: 90px; /* Snaps cleanly beneath your fixed Navbar */
+  box-shadow: 0 4px 20px rgba(59, 26, 63, 0.03);
+}
+
+.filter-shelf-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border, rgba(92, 45, 102, 0.11));
+  margin-bottom: 20px;
+}
+
+.shelf-icon {
+  color: var(--mg, #c0186c);
+  font-size: 18px;
+}
+
+.filter-shelf-header h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink, #12040e);
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+/* Filter Sections */
+.filter-section-card {
+  margin-bottom: 24px;
+}
+
+.filter-section-card:last-child {
+  margin-bottom: 0;
+}
+
+.filter-section-card h6 {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted, #6b5472);
+  margin: 0 0 12px 0;
+}
+
+.sub-filter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Scroll Box for long dynamic category lists */
+.structural-scroll-box {
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.structural-scroll-box::-webkit-scrollbar {
+  width: 3px;
+}
+.structural-scroll-box::-webkit-scrollbar-thumb {
+  background: var(--border, rgba(92, 45, 102, 0.2));
+  border-radius: 4px;
+}
+
+/* Custom Interactive Form Checks */
+.custom-radio-wrapper, .custom-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.form-check-input {
+  cursor: pointer;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--muted, #6b5472);
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.form-check-input[type="radio"] {
+  border-radius: 50%;
+}
+
+.form-check-input:checked {
+  background-color: var(--mg, #c0186c);
+  border-color: var(--mg, #c0186c);
+  box-shadow: 0 0 0 3px var(--mg-glow, rgba(192, 24, 108, 0.15));
+}
+
+.form-check-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink, #12040e);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ── Right Main Grid Feed Area ── */
+.products-main-feed {
+  flex: 1;
+}
+
+.feed-header-row {
+  margin-bottom: 24px;
+}
+
+.feed-header-row h3 {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--ink, #12040e);
+  letter-spacing: -0.5px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.results-count-pill {
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--mg-glow, rgba(192, 24, 108, 0.1));
+  color: var(--mg, #c0186c);
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.2px;
+}
+
+/* ── Matrix Responsive CSS Grid ── */
+.products-grid-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+/* Curated Product Individual Cards */
+.product-card-item {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, rgba(92, 45, 102, 0.13));
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.product-card-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--mg, #c0186c);
+  box-shadow: 0 12px 28px rgba(59, 26, 63, 0.06);
+}
+
+/* Card Images Aspect Layout Wrapper */
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 105%; /* 1:1.05 Slight portrait rectangle ratio */
+  background: rgba(59, 26, 63, 0.01);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border, rgba(92, 45, 102, 0.08));
+}
+
+.card-image-wrapper img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card-item:hover .card-image-wrapper img {
+  transform: scale(1.03);
+}
+
+/* Corner Discount Ribbons */
+.grid-discount-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--mg, #c0186c);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(192, 24, 108, 0.2);
+  z-index: 2;
+}
+
+/* Card Information Payload Body */
+.card-details-payload {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex-content: space-between;
+  flex: 1;
+}
+
+.card-product-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink, #12040e);
+  margin: 0 0 4px 0;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-product-desc {
+  font-size: 12.5px;
+  color: var(--muted, #6b5472);
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 34px;
+}
+
+/* Pricing Grid Lineup Rows */
+.card-pricing-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.sale-price {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink, #12040e);
+}
+
+.strikethrough-price {
+  font-size: 12px;
+  color: var(--muted, #6b5472);
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+/* ── Fallback States (Empty/Loading) ── */
+.empty-catalog-fallback {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--card, #ffffff);
+  border: 1px dashed var(--border, rgba(92, 45, 102, 0.15));
+  border-radius: 14px;
+  color: var(--muted, #6b5472);
+  font-size: 14px;
+}
+
+.catalog-loading-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  gap: 16px;
+  color: var(--muted, #6b5472);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ── Responsive View Breakpoints ── */
+@media (max-width: 840px) {
+  .products-layout-wrapper {
+    flex-direction: column;
+    padding: 20px 16px;
+    gap: 24px;
+  }
+  .products-filter-sidebar {
+    width: 100%;
+    position: relative;
+    top: 0;
+  }
+  .products-grid-matrix {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+}
