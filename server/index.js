@@ -11,6 +11,9 @@ import orderRoutes from './routes/orderRoutes.js';
 import cartRoutes from './routes/cartRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 
+// import passwordResetRouter from "./routes/passwordReset.routes.js";
+
+
 // Controller Imports
 import { getBanners } from './controllers/bannerController.js'; 
 
@@ -34,6 +37,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/cart', cartRoutes);
 app.use('/api/admin', adminRoutes);
+// app.use("/api/auth", passwordResetRouter);
 
 // Public Assets Content Handlers
 app.get('/api/banners', getBanners);
