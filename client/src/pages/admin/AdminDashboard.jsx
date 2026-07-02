@@ -9,15 +9,13 @@ import { GeneralContext } from '../../context/GeneralContext';
 
 import DashboardOverview from './DashboardOverview';
 import ProductList       from './ProductList';
-// import OrderList         from './OrderList';
 import UserList          from './UserList';
 import AdminProfile      from './AdminProfile';
 import NewProduct        from './NewProduct';
 
 import '../../styles/AdminDashboard.css';
 import AllOrders from './AllOrders';
-// import AllProducts from './AllProducts';
-// import UpdateProduct from './UpdateProduct';
+
 
 /* ── Helpers ─────────────────────────────────────────────── */
 async function safeFetch(url, options) {

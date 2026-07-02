@@ -1083,3 +1083,43 @@
   color: #9ca3af;
   text-decoration: line-through;
 }
+
+/* Quantity Selector */
+.ip-quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  width: fit-content;
+  background-color: var(--au-soft);
+  margin-top: 10px;
+}
+
+.ip-quantity-selector button {
+  background: linear-gradient(135deg, var(--mg), var(--mg-deep));
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ip-quantity-selector button:hover {
+  background: linear-gradient(135deg, #e01f7e, #a0005f);
+}
+
+.ip-quantity-selector span {
+  font-size: 14px;
+  font-weight: 600;
+  width: 25px;
+  height: 30px;
+  color: var(--ink);
+  margin: 10px;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+
+}

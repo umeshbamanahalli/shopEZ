@@ -3,7 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Star, ShoppingBag, ArrowLeft, User, CheckCircle,
-  Calendar, X, Upload, ImagePlus, Trash2, Package,
+  Calendar, X, Upload, ImagePlus, Trash2, Package, Minus,
+  Plus,
 } from 'lucide-react';
 import { GeneralContext } from '../../context/GeneralContext';
 import '../../styles/IndividualProduct.css';
@@ -275,7 +276,7 @@ export default function IndividualProduct() {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [reviews, setReviews] = useState([]);
-const[relproducts,setRelProducts] = useState([]);
+  const [relproducts, setRelProducts] = useState([]);
 
   const [feedmsg, setFeedmsg] = useState('');
   const [feedrating, setFeedrating] = useState(5);
@@ -283,7 +284,7 @@ const[relproducts,setRelProducts] = useState([]);
   const [attachedImages, setAttachedImages] = useState([]);
   const [submitting, setSubmitting] = useState(false);
 
-
+const [qty,setQty] = useState(1);
 
   const [expanded, setExpanded] = useState(false);
 
@@ -302,26 +303,26 @@ const[relproducts,setRelProducts] = useState([]);
         setProduct(await res.json());
 
         // //////////////////////////////
-       const relProductRes = await fetch(`http://localhost:6001/api/products/fetch-products`);
+        const relProductRes = await fetch(`http://localhost:6001/api/products/fetch-products`);
 
-if (!relProductRes.ok) {
-  showNotification?.('Product not found.', 'error');
-  navigate('/');
-  return;
-}
+        if (!relProductRes.ok) {
+          showNotification?.('Product not found.', 'error');
+          navigate('/');
+          return;
+        }
 
-// Correct native fetch parsing method
-const data = await relProductRes.json(); 
+        // Correct native fetch parsing method
+        const data = await relProductRes.json();
 
-// Ensure you received actual products before updating state
-if (data) {
-  setRelProducts(data.products || data); // Accounts for both { products: [...] } or straight array responses
-  console.log("related products received:", data);
-} else {
-  showNotification?.('Failed to process related products data.', 'error');
-}
-        
-/////////////////////////////
+        // Ensure you received actual products before updating state
+        if (data) {
+          setRelProducts(data.products || data); // Accounts for both { products: [...] } or straight array responses
+          console.log("related products received:", data);
+        } else {
+          showNotification?.('Failed to process related products data.', 'error');
+        }
+
+        /////////////////////////////
         const uid = localStorage.getItem('userId');
         const tok = localStorage.getItem('token');
         if (uid && tok) {
@@ -378,7 +379,7 @@ if (data) {
         size: product.sizes?.[0] || 'M',
         price: product.price,
         discount: product.discount || 0,
-        quantity: 1,
+        quantity: qty,
       }),
     }).then((res) => {
       if (res.ok) {
@@ -462,19 +463,19 @@ if (data) {
       {/* ── Hero ── */}
       <div className="ip-hero">
 
-<div >
- {/* Image */}
-        <div className="ip-image-wrap">
-          <img src={product.mainImg} alt={product.title} />
-          <div className="ip-chip ip-chip--category">
-            {product.category || 'Premium'}
+        <div >
+          {/* Image */}
+          <div className="ip-image-wrap">
+            <img src={product.mainImg} alt={product.title} />
+            <div className="ip-chip ip-chip--category">
+              {product.category || 'Premium'}
+            </div>
+            <div className="ip-chip ip-chip--rating">
+              <Star size={13} fill="var(--gold-lt)" color="var(--gold-lt)" />
+              {avg}
+            </div>
           </div>
-          <div className="ip-chip ip-chip--rating">
-            <Star size={13} fill="var(--gold-lt)" color="var(--gold-lt)" />
-            {avg}
-          </div>
-        </div>
-{/* 
+          {/* 
       <div className='product-carousel'>
         {product?.carousel?.length ? (
           product.carousel.map((c, index) => (
@@ -484,8 +485,8 @@ if (data) {
           <p>No images available.</p>
         )}
       </div> */}
-</div>
-       
+        </div>
+
 
         {/* Info */}
         <div className="ip-info">
@@ -526,6 +527,16 @@ if (data) {
               </span>
             )}
           </p>
+
+          <div className="ip-quantity-selector" >
+            <button onClick={() => setQty(Math.max(1, qty - 1))}>
+              <Minus />
+            </button>
+            <span><p>{qty}</p></span>
+            <button onClick={() => setQty(qty + 1)}>
+              <Plus />
+            </button>
+          </div>
 
           <div className="ip-divider-gold" />
           <motion.button
@@ -673,49 +684,49 @@ if (data) {
         </div>
       </div>
 
-   <div className="related-products-section">
-  <h2 className="related-products-title">Related Products</h2>
-  
-  <div className="related-products-grid">
-    {relproducts
-      .filter((r) => r.category === product.category && (r._id || r.id) !== (product._id || product.id))
-      .map((r) => {
-        const displayImg = r.mainImg || r.imageUrl || r.productMainImg;
-        const hasDiscount = r.discount > 0;
-        const finalPrice = hasDiscount ? r.price * (1 - r.discount / 100) : r.price;
+      <div className="related-products-section">
+        <h2 className="related-products-title">Related Products</h2>
 
-        return (
-          <div key={r._id || r.id} className="related-product-card">
-            <div className="related-card-image-wrapper">
-              {displayImg ? (
-                <img src={displayImg} alt={r.title || r.name} className="related-card-img" />
-              ) : (
-                <div className="related-card-img-placeholder">No Image Available</div>
-              )}
-              {hasDiscount && <span className="related-discount-badge">-{r.discount}%</span>}
-            </div>
+        <div className="related-products-grid">
+          {relproducts
+            .filter((r) => r.category === product.category && (r._id || r.id) !== (product._id || product.id))
+            .map((r) => {
+              const displayImg = r.mainImg || r.imageUrl || r.productMainImg;
+              const hasDiscount = r.discount > 0;
+              const finalPrice = hasDiscount ? r.price * (1 - r.discount / 100) : r.price;
 
-            <div className="related-card-details">
-              <span className="related-card-category">{r.category}</span>
-              <h4 className="related-card-name">{r.title || r.name}</h4>
-              
-              <div className="related-card-price-row">
-                <span className="related-current-price">
-                  {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(finalPrice)}
-                </span>
-                {hasDiscount && (
-                  <span className="related-original-price">
-                    {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(r.price)}
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-        );
-      })
-    }
-  </div>
-</div>
+              return (
+                <div key={r._id || r.id} className="related-product-card">
+                  <div className="related-card-image-wrapper">
+                    {displayImg ? (
+                      <img src={displayImg} alt={r.title || r.name} className="related-card-img" />
+                    ) : (
+                      <div className="related-card-img-placeholder">No Image Available</div>
+                    )}
+                    {hasDiscount && <span className="related-discount-badge">-{r.discount}%</span>}
+                  </div>
+
+                  <div className="related-card-details">
+                    <span className="related-card-category">{r.category}</span>
+                    <h4 className="related-card-name">{r.title || r.name}</h4>
+
+                    <div className="related-card-price-row">
+                      <span className="related-current-price">
+                        {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(finalPrice)}
+                      </span>
+                      {hasDiscount && (
+                        <span className="related-original-price">
+                          {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(r.price)}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
     </div>
   );
 }

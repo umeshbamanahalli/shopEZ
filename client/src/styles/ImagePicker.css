@@ -1,169 +1,159 @@
-/* ==========================================
-   MEDIA INPUT PICKER SURFACE ARCHITECTURES
-   ========================================== */
+/* Container Layout */
 .media-picker-form-group {
-  margin-bottom: 24px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 500px;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 .media-picker-label {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--nav-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
   letter-spacing: -0.01em;
 }
 
-/* HIDDEN INPUT UTILITY HOOKS */
-.media-hidden-file-input {
-  display: none !important;
-}
-
-/* ==========================================
-   INTERACTIVE DROPZONE DRAG SURFACE LAYOUTS
-   ========================================== */
+/* Interactive Dropzone */
 .media-dropzone-surface {
-  border: 2px dashed var(--nav-border);
-  background-color: var(--search-bg);
-  border-radius: 16px;
-  padding: 32px 20px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 14px;
+  background-color: #ffffff;
+  cursor: pointer;
+  padding: 1.5rem;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  overflow: hidden;
 }
 
-.media-dropzone-surface:hover {
-  border-color: #2563eb;
-  background-color: var(--card-background);
-}
-
-/* Drag State Modifier Hook Toggle */
+/* Active Dragging UI State modification */
 .media-dropzone-surface.drag-state-active {
-  border-color: #10b981;
-  background-color: rgba(16, 185, 129, 0.04);
-  transform: scale(0.99);
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
 }
 
-/* Core Content alignment frames inside zones */
+.media-hidden-file-input {
+  display: none;
+}
+
+/* Content Layout inside Dropzone */
 .dropzone-prompt-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  user-select: none;
+  gap: 0.75rem;
+  pointer-events: none; /* Smooths drag tracking over child layers */
 }
 
 .upload-cloud-icon-frame {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background-color: var(--card-background);
-  border: 1px solid var(--nav-border);
-  color: #2563eb;
-  font-size: 1.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
-  transition: transform 0.2s;
+  width: 54px;
+  height: 54px;
+  background-color: #f1f5f9;
+  color: #64748b;
+  border-radius: 50%;
+  transition: all 0.2s ease;
 }
 
-.media-dropzone-surface:hover .upload-cloud-icon-frame {
-  transform: translateY(-2px);
-  color: #1d4ed8;
+.media-dropzone-surface:hover .upload-cloud-icon-frame,
+.media-dropzone-surface.drag-state-active .upload-cloud-icon-frame {
+  background-color: #dbeafe;
+  color: #2563eb;
 }
 
 .dropzone-prompt-content h5 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--nav-text);
   margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1e293b;
 }
 
 .dropzone-prompt-content p {
-  font-size: 0.8rem;
-  color: var(--search-placeholder);
   margin: 0;
+  font-size: 0.75rem;
+  color: #64748b;
   max-width: 280px;
   line-height: 1.4;
 }
 
-/* ==========================================
-   IMAGE PREVIEW HOUSING LAYER COMPONENT
-   ========================================== */
+/* Active Preview Window Layer */
 .media-preview-container-box {
   position: relative;
   width: 100%;
-  height: 240px;
-  border-radius: 16px;
+  height: 220px;
+  border-radius: 14px;
   overflow: hidden;
-  border: 1px solid var(--nav-border);
-  background-color: rgba(0, 0, 0, 0.03);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  background-color: #f8fafc;
 }
 
 .media-preview-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
 
-/* Mask visibility overlays triggered on hover elements */
+/* Glassmorphism Hover Overlay Layer */
 .media-preview-overlay-mask {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(to bottom, rgba(15, 23, 42, 0.1) 0%, rgba(15, 23, 42, 0.75) 100%);
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.65));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: flex-start;
-  padding: 16px;
+  padding: 1rem;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .media-preview-container-box:hover .media-preview-overlay-mask {
   opacity: 1;
 }
 
-/* Metadata tag badges inside modules */
+/* Preview Metadata Badges */
 .media-meta-badge {
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(4px);
-  color: #0f172a;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 8px;
-  display: inline-flex;
+  align-self: flex-start;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  gap: 0.375rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  padding: 0.35rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0f172a;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-/* Clear operational targets strings action links */
+/* Premium Eject Button */
 .media-eject-btn {
-  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  align-self: center;
   background-color: #ef4444;
   color: #ffffff;
   border: none;
-  outline: none;
+  padding: 0.5rem 1rem;
   border-radius: 8px;
-  padding: 8px 14px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
   box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
-  transition: background-color 0.15s;
+  transition: background-color 0.15s ease;
 }
 
 .media-eject-btn:hover {
